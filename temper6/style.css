@@ -1,0 +1,946 @@
+/* =============================================
+   TEMPER6 — Server Room Temperature Monitor
+   Style: Neon-Tech Glassmorphism / Dark Mode
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+    --bg-base: #060d1a;
+    --bg-grid: rgba(0, 242, 255, 0.03);
+    --card-bg: rgba(14, 27, 52, 0.75);
+    --card-border: rgba(0, 242, 255, 0.12);
+    --card-glow: rgba(0, 242, 255, 0.06);
+    --cyan: #00f2ff;
+    --cyan-dim: rgba(0, 242, 255, 0.6);
+    --cyan-glow: rgba(0, 242, 255, 0.25);
+    --red: #ff4060;
+    --red-dim: rgba(255, 64, 96, 0.6);
+    --red-glow: rgba(255, 64, 96, 0.25);
+    --green: #00e676;
+    --green-dim: rgba(0, 230, 118, 0.7);
+    --amber: #ffab40;
+    --text-primary: #e2e8f0;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--sans);
+    background-color: var(--bg-base);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 242, 255, 0.08) 0%, transparent 70%),
+        linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 60px 60px, 60px 60px;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ── Layout ── */
+.dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 24px 32px;
+    gap: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* ── Header Bar ── */
+.header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--cyan), rgba(0, 130, 180, 0.6));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 18px var(--cyan-glow);
+    flex-shrink: 0;
+}
+
+.brand-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.server-rack-icon {
+    color: #fff;
+}
+
+@keyframes led-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        fill: #00f2ff;
+    }
+
+    50% {
+        opacity: 0.25;
+        fill: rgba(0, 242, 255, 0.4);
+    }
+}
+
+.led-blink-1 {
+    animation: led-pulse 2s infinite ease-in-out;
+}
+
+.led-blink-2 {
+    animation: led-pulse 1.4s infinite ease-in-out;
+    animation-delay: 0.4s;
+}
+
+.led-blink-3 {
+    animation: led-pulse 2.6s infinite ease-in-out;
+    animation-delay: 0.8s;
+}
+
+.brand-text-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.brand-subtitle {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.header-status-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+#connection-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+}
+
+#connection-badge.online {
+    color: var(--green);
+    background: rgba(0, 230, 118, 0.1);
+    border: 1px solid rgba(0, 230, 118, 0.25);
+}
+
+#connection-badge.offline {
+    color: var(--red);
+    background: rgba(255, 64, 96, 0.1);
+    border: 1px solid rgba(255, 64, 96, 0.3);
+    animation: pulse-badge 1.5s infinite;
+}
+
+#connection-badge.scanning {
+    color: var(--amber);
+    background: rgba(255, 171, 64, 0.1);
+    border: 1px solid rgba(255, 171, 64, 0.25);
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+.badge-dot.pulsing {
+    animation: dot-pulse 1.5s infinite;
+}
+
+.header-date-display {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+}
+
+/* ── Main Grid ── */
+.main-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+    flex: 1;
+}
+
+/* ── Card Base ── */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--card-glow), transparent 70%);
+    pointer-events: none;
+}
+
+/* ── Temperature Panel (left column, spans 2 rows) ── */
+.temp-panel {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0;
+}
+
+.temp-panel::before {
+    background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0, 242, 255, 0.1), transparent 70%);
+}
+
+.panel-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+/* ── Thermometer Ring ──
+   FIX: wrapper diperbesar dan ukuran angka suhu disesuaikan supaya
+   teks suhu tidak lagi bertabrakan/mepet dengan garis lingkaran (ring),
+   terutama pada layar sedang/kecil. */
+.temp-ring-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto 28px;
+    flex-shrink: 0;
+}
+
+.temp-ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    display: block;
+}
+
+.ring-bg {
+    fill: none;
+    stroke: rgba(0, 242, 255, 0.08);
+    stroke-width: 8;
+}
+
+.ring-fill {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 502;
+    stroke-dashoffset: 502;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
+    filter: drop-shadow(0 0 8px var(--cyan));
+}
+
+/* Ruang aman di dalam ring untuk teks (diameter dalam ring ≈ 76% dari
+   wrapper). Dengan wrapper 260px area dalam ≈ 196px — cukup lega untuk
+   angka suhu tanpa menyentuh garis ring. */
+.ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 28px;
+    /* jaga jarak horizontal ke garis ring */
+    text-align: center;
+}
+
+#temp-display {
+    font-family: var(--mono);
+    font-size: 2.15rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--cyan);
+    transition: color 0.4s ease;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.temp-unit {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-dim);
+    margin-top: 6px;
+}
+
+/* ── Status Pill ── */
+.status-container {
+    margin-bottom: 20px;
+}
+
+#status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    border: 1px solid transparent;
+}
+
+#status-pill.normal {
+    color: var(--green);
+    background: rgba(0, 230, 118, 0.08);
+    border-color: rgba(0, 230, 118, 0.3);
+}
+
+#status-pill.overheat {
+    color: var(--red);
+    background: rgba(255, 64, 96, 0.1);
+    border-color: rgba(255, 64, 96, 0.4);
+    animation: pulse-badge 1.2s infinite;
+}
+
+#status-pill.scanning {
+    color: var(--amber);
+    background: rgba(255, 171, 64, 0.08);
+    border-color: rgba(255, 171, 64, 0.25);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ── Sensor Timestamp (from data_fetcher.php) ── */
+.sensor-timestamp {
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.sensor-timestamp-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.sensor-icon {
+    vertical-align: middle;
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.sensor-timestamp-value {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    text-align: center;
+}
+
+/* ── Threshold Info ── */
+.threshold-info {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.threshold-val {
+    font-family: var(--mono);
+    color: var(--amber);
+    font-weight: 700;
+}
+
+/* ── Clock Panel ── */
+.clocks-panel {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.clocks-panel::before {
+    display: none;
+}
+
+.clock-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    transition: border-color 0.3s;
+}
+
+.clock-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 242, 255, 0.05), transparent 70%);
+    pointer-events: none;
+}
+
+.clock-card:hover {
+    border-color: rgba(0, 242, 255, 0.25);
+}
+
+.clock-timezone {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.clock-region {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+}
+
+.clock-time {
+    font-family: var(--mono);
+    font-size: 3.4rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-shadow: 0 0 30px var(--cyan-glow);
+}
+
+.clock-label {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--cyan-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* ── Region Marquee (fade in/out, single item) ──
+   Animasi: teks muncul dari kanan sambil fade-in, geser ke kiri
+   dengan opacity penuh, lalu fade-out & hilang sepenuhnya di kiri.
+   Setelah hilang total, ada jeda alami (container kosong), baru
+   animasi mengulang dari awal — jadi tidak ada kesan "cut"/lompat. */
+
+/* Outer container: clips overflow + applies fade mask on left & right edges */
+.region-marquee {
+    width: 100%;
+    overflow: hidden;
+    margin-top: 10px;
+    position: relative;
+
+    /* Fade-in on the right edge (where text appears), fade-out on the left edge
+       (where text disappears). Using both prefixed + unprefixed for Safari. */
+    -webkit-mask-image: linear-gradient(to right,
+            transparent 0%,
+            rgba(0, 0, 0, 0.9) 14%,
+            rgba(0, 0, 0, 1) 38%,
+            rgba(0, 0, 0, 1) 62%,
+            rgba(0, 0, 0, 0.9) 86%,
+            transparent 100%);
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            rgba(0, 0, 0, 0.9) 14%,
+            rgba(0, 0, 0, 1) 38%,
+            rgba(0, 0, 0, 1) 62%,
+            rgba(0, 0, 0, 0.9) 86%,
+            transparent 100%);
+}
+
+/* Track wrapper (dari struktur HTML index.php terbaru: berisi 2 span,
+   span kedua aria-hidden — sisa dari pendekatan seamless-loop
+   sebelumnya). Pendekatan fade in/out ini cukup pakai 1 teks saja,
+   jadi track dibuat flex biasa dan span duplikatnya disembunyikan
+   total di bawah supaya tidak tampil dobel. */
+.region-marquee-track {
+    display: flex;
+}
+
+/* Individual city-list span — animasi sederhana dari kanan ke kiri */
+.region-marquee-item {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--cyan-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    will-change: transform;
+}
+
+/* FIX: sembunyikan span duplikat (aria-hidden="true") di dalam track —
+   pendekatan fade in/out ini tidak butuh duplikat teks seperti
+   pendekatan seamless-loop yang lama. Tanpa baris ini, dua salinan
+   teks akan tampil & bergerak bersamaan (dobel/tumpang tindih). */
+.region-marquee-item[aria-hidden="true"] {
+    display: none;
+}
+
+/* WIB teks lebih panjang, durasi lebih lama untuk kecepatan geser yang sama */
+#wib-period .region-marquee-item:not([aria-hidden="true"]) {
+    animation: marquee-simple 20s linear infinite;
+}
+
+/* WITA teks lebih pendek, durasi lebih singkat */
+#wit-period .region-marquee-item:not([aria-hidden="true"]) {
+    animation: marquee-simple 14s linear infinite;
+}
+
+/* Animasi sederhana dengan smooth fade: 
+   - 0-8%: teks muncul dari kanan dengan fade-in
+   - 8-88%: teks bergeser ke kiri dengan opacity penuh
+   - 88-100%: teks fade-out smooth saat keluar dari sisi kiri
+   Setelah teks sepenuhnya hilang, ada jeda alami (container kosong), 
+   baru animasi mengulang dari awal. */
+@keyframes marquee-simple {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    88% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+
+/* ── Accessibility: reduced-motion preference ──
+   Hentikan animasi dan tampilkan teks statis di tengah. */
+@media (prefers-reduced-motion: reduce) {
+    .region-marquee-item {
+        animation: none !important;
+        transform: translateX(0) !important;
+        opacity: 1 !important;
+    }
+
+    .region-marquee {
+        -webkit-mask-image: none;
+        mask-image: none;
+        overflow: visible;
+    }
+}
+
+.clock-separator {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
+    border-radius: 2px;
+    margin: 4px 0;
+}
+
+/* ── Chart Panel ── */
+.chart-panel {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.chart-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-title-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    animation: dot-pulse 2s infinite;
+}
+
+.chart-meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.chart-pane {
+    position: relative;
+    flex: 1;
+    min-height: 180px;
+}
+
+/* ── Skeleton Loading ── */
+.skeleton-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.03) 25%,
+            rgba(0, 242, 255, 0.06) 50%,
+            rgba(255, 255, 255, 0.03) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.8s infinite;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skeleton-overlay.hidden {
+    display: none;
+}
+
+.skeleton-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    animation: blink-text 1.5s infinite;
+}
+
+/* ── Animations ── */
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes dot-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+
+@keyframes pulse-badge {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.55;
+    }
+}
+
+@keyframes blink-text {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes temp-glow-red {
+
+    0%,
+    100% {
+        text-shadow: 0 0 20px rgba(255, 64, 96, 0.6);
+    }
+
+    50% {
+        text-shadow: 0 0 50px rgba(255, 64, 96, 0.9);
+    }
+}
+
+@keyframes slide-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: slide-in-up 0.5s ease forwards;
+}
+
+/* ── OVERHEAT state propagation ── */
+.card.overheat-active {
+    border-color: rgba(255, 64, 96, 0.35);
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(255, 64, 96, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.card.overheat-active::before {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 64, 96, 0.08), transparent 70%);
+}
+
+#temp-display.overheat {
+    color: var(--red) !important;
+    animation: temp-glow-red 1.2s infinite;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+    .clock-time {
+        font-size: 2.6rem;
+    }
+
+    .temp-ring-wrapper {
+        width: 230px;
+        height: 230px;
+    }
+
+    #temp-display {
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 960px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .temp-panel {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .clocks-panel {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .chart-panel {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .clock-time {
+        font-size: 2.8rem;
+    }
+
+    .temp-ring-wrapper {
+        width: 260px;
+        height: 260px;
+    }
+
+    #temp-display {
+        font-size: 2.15rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-wrapper {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .clocks-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .clock-time {
+        font-size: 2.4rem;
+    }
+
+    .header-date-display {
+        display: none;
+    }
+
+    .temp-ring-wrapper {
+        width: 220px;
+        height: 220px;
+    }
+
+    #temp-display {
+        font-size: 1.85rem;
+    }
+}
+
+/* ── Auto-Refresh Toast ──────────────────────────────────────────────
+   Muncul singkat di pojok kanan bawah sesaat sebelum halaman reload
+   otomatis (dipicu saat script.js mendeteksi file di server berubah).
+   Default: hidden (opacity 0, translateY). Class "visible" ditambahkan
+   lewat JS untuk memicu transisi masuk. */
+.update-toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background: rgba(14, 27, 52, 0.92);
+    border: 1px solid rgba(0, 242, 255, 0.25);
+    border-radius: 14px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.5),
+        0 0 24px rgba(0, 242, 255, 0.1);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cyan-dim);
+    letter-spacing: 0.03em;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    z-index: 999;
+}
+
+.update-toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.update-toast-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+    animation: dot-pulse 1s infinite;
+    flex-shrink: 0;
+}

@@ -15,6 +15,9 @@ Repositori ini berisi kumpulan project/aplikasi hasil magang untuk sistem **MPDI
     - **Proxy Data Channel**: Menghubungkan client (seperti Vue frontend) ke API data channel MPDI utama dengan penanganan sesi otomatis.
     - **Device Tester**: Utilitas untuk mengambil dan menguji pembacaan sensor langsung dari IP perangkat keras via CGI (`cgi-bin/data.cgi`).
 
+*   **`temper6`** (Server Room Temperature Monitor)
+    Berisi aplikasi dashboard real-time berbasis web untuk memantau suhu ruangan server CGK secara langsung menggunakan sensor **TEMPerGold USB**. Dilengkapi dengan grafik tren menggunakan Chart.js, visualisasi gauge melingkar, dukungan zona waktu WIB/WITA, serta fitur hot-reload otomatis.
+
 ---
 
 *Catatan: Masing-masing folder memiliki penjelasan instalasi dan penggunaan lebih lanjut di dalam `README.md` masing-masing folder.*
