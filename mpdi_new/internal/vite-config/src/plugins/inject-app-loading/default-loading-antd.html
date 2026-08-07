@@ -1,0 +1,437 @@
+<style data-app-loading="inject-css">
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
+
+  html {
+    line-height: 1.15;
+  }
+
+  :root {
+    --primary-color: #00d4ff;
+    --secondary-color: #0077ff;
+    --accent-color: #00ff88;
+    --bg-dark: #050d1a;
+    --bg-panel: rgba(0, 20, 50, 0.85);
+    --grid-color: rgba(0, 212, 255, 0.06);
+    --text-primary: #e0f4ff;
+    --text-dim: rgba(0, 212, 255, 0.55);
+    --glow: 0 0 12px rgba(0, 212, 255, 0.6);
+  }
+
+  .dark .loading {
+    background-color: var(--bg-dark);
+  }
+
+  .loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: var(--bg-dark);
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .loading.hidden {
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.6s ease-out;
+  }
+
+  /* ── Grid background ── */
+  .loading::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: grid-scroll 20s linear infinite;
+  }
+
+  @keyframes grid-scroll {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 40px; }
+  }
+
+  /* ── Radial glow vignette ── */
+  .loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, var(--bg-dark) 80%);
+    pointer-events: none;
+  }
+
+  /* ── Wrapper ── */
+  .loading-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* ── HEX / Sensor core ── */
+  .sensor-core {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  /* Rotating outer ring */
+  .ring-outer {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-top-color: var(--primary-color);
+    border-right-color: var(--primary-color);
+    animation: spin 2.4s linear infinite;
+    box-shadow: var(--glow);
+  }
+
+  /* Rotating middle ring (reverse) */
+  .ring-mid {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-bottom-color: var(--accent-color);
+    border-left-color: var(--accent-color);
+    animation: spin 1.8s linear infinite reverse;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+  }
+
+  /* Pulsing inner ring */
+  .ring-inner {
+    position: absolute;
+    inset: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    animation: pulse-ring 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1);   opacity: 0.3; }
+    50%       { transform: scale(1.1); opacity: 0.9; }
+  }
+
+  /* SVG icon center */
+  .core-icon {
+    position: relative;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    animation: icon-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes icon-pulse {
+    0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.8)); }
+    50%       { opacity: 1;   filter: drop-shadow(0 0 14px rgba(0, 212, 255, 1)); }
+  }
+
+  /* Orbiting dots */
+  .orbit {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    animation: spin 3s linear infinite;
+  }
+
+  .orbit-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--primary-color);
+  }
+
+  .orbit-dot:nth-child(1) { top: 0; left: 50%; transform: translateX(-50%); }
+  .orbit-dot:nth-child(2) { bottom: 0; left: 50%; transform: translateX(-50%); background: var(--accent-color); box-shadow: 0 0 8px var(--accent-color); }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ── System label ── */
+  .system-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    animation: blink-label 3s ease-in-out infinite;
+  }
+
+  @keyframes blink-label {
+    0%, 90%, 100% { opacity: 0.55; }
+    45%            { opacity: 1; }
+  }
+
+  /* ── Brand title ── */
+  .title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 10px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.2);
+    animation: title-flicker 4s ease-in-out infinite;
+  }
+
+  @keyframes title-flicker {
+    0%, 96%, 100% { opacity: 1; }
+    97%            { opacity: 0.85; }
+    98%            { opacity: 1; }
+    99%            { opacity: 0.9; }
+  }
+
+  /* ── Subtitle ── */
+  .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    margin-top: 2px;
+    margin-bottom: 28px;
+  }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    width: 220px;
+    position: relative;
+  }
+
+  .progress-bar-track {
+    height: 2px;
+    background: rgba(0, 212, 255, 0.12);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
+    animation: fill-bar 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes fill-bar {
+    0%   { width: 0%;   opacity: 1; }
+    80%  { width: 100%; opacity: 1; }
+    100% { width: 100%; opacity: 0; }
+  }
+
+  /* Corner ticks */
+  .progress-wrap::before,
+  .progress-wrap::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-color: var(--primary-color);
+    border-style: solid;
+    opacity: 0.6;
+    top: -4px;
+  }
+  .progress-wrap::before { left: 0;  border-width: 1px 0 0 1px; }
+  .progress-wrap::after  { right: 0; border-width: 1px 1px 0 0; }
+
+  /* ── Scanning status ── */
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 6px var(--accent-color);
+    animation: blink-dot 1s step-start infinite;
+  }
+
+  @keyframes blink-dot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  .status-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    animation: cycle-text 2.8s steps(1) infinite;
+  }
+
+  /* ── Decorative corner brackets ── */
+  .corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: rgba(0, 212, 255, 0.25);
+    border-style: solid;
+  }
+
+  .corner-tl { top: 32px; left: 36px; border-width: 1px 0 0 1px; }
+  .corner-tr { top: 32px; right: 36px; border-width: 1px 1px 0 0; }
+  .corner-bl { bottom: 32px; left: 36px; border-width: 0 0 1px 1px; }
+  .corner-br { bottom: 32px; right: 36px; border-width: 0 1px 1px 0; }
+
+  /* ── Floating data particles ── */
+  .particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--primary-color), transparent);
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { opacity: 0; transform: translateY(-20px); }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(100vh); }
+  }
+
+  /* ── Horizontal scan line sweep ── */
+  .scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.15), transparent);
+    animation: scan-sweep 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes scan-sweep {
+    0%   { top: 0%;   opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+</style>
+
+<div class="loading" id="__app-loading__">
+  <!-- Decorative corners -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- Scan line sweep -->
+  <div class="scanline"></div>
+
+  <!-- Falling particles (generated by JS below) -->
+  <div class="particles" id="__particles__"></div>
+
+  <!-- Main content -->
+  <div class="loading-inner">
+    <!-- Sensor core animation -->
+    <div class="sensor-core">
+      <div class="orbit">
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="ring-outer"></div>
+      <div class="ring-mid"></div>
+      <div class="ring-inner"></div>
+      <!-- Sensor / signal SVG icon -->
+      <svg class="core-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer arcs -->
+        <path d="M6 19 A13 13 0 0 1 32 19" stroke="#00d4ff" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+        <path d="M10 19 A9 9 0 0 1 28 19" stroke="#00d4ff" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+        <!-- Core dot -->
+        <circle cx="19" cy="19" r="3" fill="#00d4ff"/>
+        <!-- Signal bars -->
+        <line x1="19" y1="4"  x2="19" y2="10" stroke="#00ff88" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+        <line x1="19" y1="28" x2="19" y2="34" stroke="#00ff88" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+        <line x1="4"  y1="19" x2="10" y2="19" stroke="#00d4ff" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+        <line x1="28" y1="19" x2="34" y2="19" stroke="#00d4ff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <div class="system-label">SENSOR MONITORING SYSTEM</div>
+    <div class="title">%VITE_APP_TITLE%</div>
+    <div class="subtitle">REAL-TIME&nbsp;&nbsp;·&nbsp;&nbsp;MONITORING&nbsp;&nbsp;·&nbsp;&nbsp;ANALYTICS</div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="status-row">
+      <div class="status-dot"></div>
+      <div class="status-text" id="__status-text__">INITIALIZING SENSORS...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Generate falling particles
+    var container = document.getElementById('__particles__');
+    if (container) {
+      for (var i = 0; i < 18; i++) {
+        var p = document.createElement('div');
+        p.className = 'particle';
+        var left = Math.random() * 100;
+        var height = 40 + Math.random() * 80;
+        var delay = Math.random() * 6;
+        var duration = 4 + Math.random() * 5;
+        p.style.cssText = 'left:' + left + '%;height:' + height + 'px;animation-delay:' + delay + 's;animation-duration:' + duration + 's;';
+        container.appendChild(p);
+      }
+    }
+
+    // Cycle status messages
+    var messages = [
+      'INITIALIZING SENSORS...',
+      'CONNECTING DATA STREAMS...',
+      'CALIBRATING MODULES...',
+      'LOADING ANALYTICS...',
+      'SYSTEM READY',
+    ];
+    var el = document.getElementById('__status-text__');
+    var idx = 0;
+    if (el) {
+      setInterval(function () {
+        idx = (idx + 1) % messages.length;
+        el.textContent = messages[idx];
+      }, 1400);
+    }
+  })();
+</script>

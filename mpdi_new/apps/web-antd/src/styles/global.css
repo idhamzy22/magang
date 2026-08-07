@@ -1,0 +1,31 @@
+/* ========================================= */
+/*  HAPUS DROPDOWN TRANSLATE (REKA / RADIX) */
+/* ========================================= */
+
+/* container dropdown bahasa */
+[data-reka-dropdown-menu-content] {
+  display: none !important;
+}
+
+/* item bahasa (china / english) */
+[data-reka-collection-item] {
+  display: none !important;
+}
+
+/* trigger tombol translate (icon A / globe) */
+button[aria-haspopup="menu"] {
+  display: none !important;
+}
+
+/* fallback universal */
+.anticon-global,
+.anticon-translation {
+  display: none !important;
+}
+
+/* extra fallback kalau class beda */
+[class*="dropdown-menu"],
+[class*="locale"],
+[class*="translation"] {
+  display: none !important;
+}

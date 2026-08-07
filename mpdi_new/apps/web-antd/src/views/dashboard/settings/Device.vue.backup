@@ -1,0 +1,268 @@
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
+import { getDevices } from '../../../api/device'
+
+defineOptions({ name: 'SettingDevice' })
+
+/* ================= DATA ================= */
+
+const devices = ref<any[]>([])
+
+async function loadDevices() {
+
+  try {
+
+    devices.value =
+      await getDevices()
+
+  } catch (err) {
+
+    console.error(err)
+  }
+}
+
+/* ================= MODAL ================= */
+
+const showModal = ref(false)
+const showDelete = ref(false)
+const editDevice = ref<any>(null)
+const deleteId = ref<number | null>(null)
+
+/* ================= TOAST ================= */
+
+const toast = ref('')
+const showToast = ref(false)
+
+function triggerToast(msg: string) {
+  toast.value = msg
+  showToast.value = true
+  setTimeout(() => (showToast.value = false), 2500)
+}
+
+/* ================= VALIDATION ================= */
+
+function isValidIP(ip: string) {
+  const regex =
+    /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/
+  return regex.test(ip)
+}
+
+/* ================= ACTION ================= */
+
+function handleEdit(device: any) {
+  editDevice.value = { ...device }
+  showModal.value = true
+}
+
+function handleAdd() {
+  editDevice.value = { id: Date.now(), name: '', host: '', port: 80 }
+  showModal.value = true
+}
+
+function handleDeleteConfirm(id: number) {
+  deleteId.value = id
+  showDelete.value = true
+}
+
+function handleDelete() {
+  devices.value = devices.value.filter(d => d.id !== deleteId.value)
+  showDelete.value = false
+  triggerToast('Device deleted')
+}
+
+function handleSaveEdit() {
+  if (!editDevice.value.name || !editDevice.value.host) {
+    alert('Isi semua field')
+    return
+  }
+
+  if (!isValidIP(editDevice.value.host)) {
+    alert('IP tidak valid')
+    return
+  }
+
+  const index = devices.value.findIndex(d => d.id === editDevice.value.id)
+
+  if (index !== -1) {
+    devices.value[index] = { ...editDevice.value }
+  } else {
+    devices.value.push({ ...editDevice.value })
+  }
+
+  showModal.value = false
+  triggerToast('Device saved')
+}
+
+function handleSaveAll() {
+  triggerToast('All data saved')
+}
+
+/* ================= ESC ================= */
+
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    showModal.value = false
+    showDelete.value = false
+  }
+}
+
+onMounted(() => {
+
+  loadDevices()
+
+  window.addEventListener(
+    'keydown',
+    handleKeydown
+  )
+})
+onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
+</script>
+
+<template>
+  <div class="p-6 space-y-6">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+        Device Setting
+      </h1>
+
+      <div class="flex gap-2">
+        <button
+          @click="handleAdd"
+          class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-500"
+        >
+          + Add Device
+        </button>
+
+        <button
+          @click="handleSaveAll"
+          class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-500"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow border p-5">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left border-b">
+            <th class="p-3">Device</th>
+            <th class="p-3">Host</th>
+            <th class="p-3">Port</th>
+            <th class="p-3 text-right">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr v-for="d in devices" :key="d.id" class="border-b hover:bg-gray-50 dark:hover:bg-gray-700">
+            <td class="p-3">{{ d.name }}</td>
+            <td class="p-3">{{ d.host }}</td>
+            <td class="p-3">{{ d.port }}</td>
+
+            <td class="p-3 text-right space-x-2">
+              <button @click="handleEdit(d)" class="btn-yellow">Edit</button>
+              <button @click="handleDeleteConfirm(d.id)" class="btn-red">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= EDIT MODAL ================= -->
+    <transition name="fade">
+      <div v-if="showModal" class="overlay" @click.self="showModal = false">
+        <div class="modal">
+
+          <h2 class="title">Device Form</h2>
+
+          <input v-model="editDevice.name" placeholder="Device Name" class="input" />
+          <input v-model="editDevice.host" placeholder="IP Address" class="input" />
+          <input v-model="editDevice.port" type="number" class="input" />
+
+          <div class="actions">
+            <button @click="showModal = false" class="btn-gray">Cancel</button>
+            <button @click="handleSaveEdit" class="btn-blue">Save</button>
+          </div>
+
+        </div>
+      </div>
+    </transition>
+
+    <!-- ================= DELETE MODAL ================= -->
+    <transition name="fade">
+      <div v-if="showDelete" class="overlay" @click.self="showDelete = false">
+        <div class="modal">
+
+          <h2 class="title text-red-500">Delete Device?</h2>
+          <p class="text-sm text-gray-500 mb-4">Data cannot be returned</p>
+
+          <div class="actions">
+            <button @click="showDelete = false" class="btn-gray">Cancel</button>
+            <button @click="handleDelete" class="btn-red">Delete</button>
+          </div>
+
+        </div>
+      </div>
+    </transition>
+
+    <!-- ================= TOAST ================= -->
+    <transition name="fade">
+      <div
+        v-if="showToast"
+        class="fixed bottom-5 right-5 bg-black text-white px-4 py-2 rounded shadow-lg"
+      >
+        {{ toast }}
+      </div>
+    </transition>
+
+  </div>
+</template>
+
+<style>
+.overlay {
+  @apply fixed inset-0 bg-black/40 flex items-center justify-center z-50;
+}
+
+.modal {
+  @apply bg-white dark:bg-gray-800 p-6 rounded-xl w-[400px] shadow-lg space-y-3;
+}
+
+.title {
+  @apply text-lg font-semibold text-gray-900 dark:text-white;
+}
+
+.input {
+  @apply w-full border p-2 rounded dark:bg-gray-700 dark:text-white;
+}
+
+.actions {
+  @apply flex justify-end gap-2 mt-3;
+}
+
+/* BUTTONS */
+.btn-blue {
+  @apply bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-500;
+}
+.btn-red {
+  @apply bg-red-600 text-white px-3 py-1 rounded hover:bg-red-500;
+}
+.btn-yellow {
+  @apply bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-400;
+}
+.btn-gray {
+  @apply bg-gray-300 px-3 py-1 rounded dark:bg-gray-600;
+}
+
+/* ANIMATION */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>

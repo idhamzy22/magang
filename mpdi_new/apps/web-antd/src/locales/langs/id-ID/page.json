@@ -1,0 +1,15 @@
+{
+  "auth": {
+    "login": "Masuk",
+    "register": "Daftar",
+    "codeLogin": "Login Kode",
+    "qrcodeLogin": "Login QR",
+    "forgetPassword": "Lupa Password",
+    "profile": "Profil"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "analytics": "Analitik",
+    "workspace": "Workspace"
+  }
+}
