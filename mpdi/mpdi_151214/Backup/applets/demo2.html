@@ -1,0 +1,359 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
+
+<!-- #BeginTemplate "en_tmpl.dwt" -->
+
+<head>
+<!-- #BeginEditable "DocTitle" -->
+<title>DEMO 2</title>
+<!-- #EndEditable -->
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../res/main.css" />
+<script type="text/javascript" src="../res/mc.js"></script>
+<script type="text/javascript" src="../res/main.js"></script>
+<script type="text/javascript">
+	document.title = 'Device';
+</script>
+<!-- #BeginEditable "Scripting" -->
+<script type="text/javascript">
+
+var host = 'localhost';
+var mbport = 502;
+var hport = 80;
+var archive_dir="http://"+host+":"+hport+"/channels/"
+
+var channel_list = new Array();
+channel_list[0] = 
+{ 
+	id : "ch1",
+	host: host, //address
+	port: mbport, //port 
+	channel: 516, // channelNumber 
+	name: "Inlet tmp.", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "8CBFE5", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 30, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[1] = 
+{ 
+	id : "ch2",
+	host: host, //address
+	port: mbport, //port 
+	channel: 520, // channelNumber 
+	name: "Outlet tmp.", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "E5BF8C", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 40, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[2] = 
+{ 
+	id : "ch3",
+	host: host, //address
+	port: mbport, //port 
+	channel: 524, // channelNumber 
+	name: "Tank in.tmp.", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "8CBFE5", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 25, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[3] = 
+{ 
+	id : "ch4",
+	host: host, //address
+	port: mbport, //port 
+	channel: 528, // channelNumber 
+	name: "Tank o.tmp.", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "E5BF8C", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 10,	// rangeMin, 
+	max: 85, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[4] = 
+{ 
+	id : "ch5",
+	host: host, //address
+	port: mbport, //port 
+	channel: 532, // channelNumber 
+	name: "Boiler pw.", //channelName
+	unit: "W", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "8CE5BF", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 10,	// rangeMin, 
+	max: 2000, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[5] = 
+{ 
+	id : "ch6",
+	host: host, //address
+	port: mbport, //port 
+	channel: 536, // channelNumber 
+	name: "Boiler tmp", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "8CE5BF", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 5,	// rangeMin, 
+	max: 90, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[6] = 
+{ 
+	id : "ch7",
+	host: host, //address
+	port: mbport, //port 
+	channel: 540, // channelNumber 
+	name: "Water fl.", //channelName
+	unit: "l/min", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "8CBFE5", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 60, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[7] = 
+{ 
+	id : "ch8",
+	host: host, //address
+	port: mbport, //port 
+	channel: 544, // channelNumber 
+	name: "Pump pw.", //channelName
+	unit: "W", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "BFE58C", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 120, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[8] = 
+{ 
+	id : "ch9",
+	host: host, //address
+	port: mbport, //port 
+	channel: 548, // channelNumber 
+	name: "Air tmp.", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "BFE58C", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: -20,	// rangeMin, 
+	max: 50, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+channel_list[9] = 
+{ 
+	id : "ch10",
+	host: host, //address
+	port: mbport, //port 
+	channel: 512, // channelNumber 
+	name: "Pump fl.", //channelName
+	unit: "l/min", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "BFE58C", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 20, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 107,
+	height: 80
+};
+
+</script>
+
+<style type="text/css">
+.main_desc {
+	text-align: center;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+div {
+	font-family: Arial, Helvetica, sans-serif;
+}
+.add_desc {
+	font-family: "Times New Roman", Times, serif;
+	font-style: italic;
+}
+.style1 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 26pt;
+	color: #FFFF00;
+	background-color: #000000;
+}
+.style2 {
+	text-align: center;
+	color: #FFFFFF;
+	font-weight: bold;
+	font-size: x-large;
+}
+.style3 {
+	text-align: right;
+	font-weight: bold;
+	font-size: x-large;
+}
+.collector {
+	text-align: center;
+	border: 0px none;
+	margin-top: 0px;
+	margin-left: 50px;
+}
+.ind_unit {
+	font-weight: bold;
+}
+.ind_desc {
+	font-size: xx-small;
+}
+.styleBoiler {
+  text-align: center;
+  font-weight: bold;
+  font-size: x-large;
+}
+.style4 {
+  text-align: left;
+}
+.style5 {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  text-align: right;
+}
+</style>
+
+<script type="text/javascript">
+	function PageLoaded()
+	{
+		make_channels(channel_list);
+	}
+</script>
+<!-- #EndEditable -->
+</head>
+
+<body onload="PageLoaded();">
+
+<div id="all_page">
+    
+    <div id="page_content">
+    <!-- #BeginEditable "Edycja" -->
+<p>
+<table cellspacing="0" cellpadding="0" align="center">
+	<tr class="main_desc">
+		<td class="style1" style="height: 8px">Power and solar water heating</td>
+	</tr>
+	<tr>
+		<td style="height: 450px" valign="top" class="style4">
+		<div style="position: relative; z-index: 0; left: 32px; top: 0px;" id="bk_container" class="style4">
+  		<div style="position: absolute; width: 47px; height: 14px; z-index: 2; left: 500px; top: 12px" id="btn_view">
+        <a href="javascript:void(0)" onclick="changeGaugesType(); return false;" title="Click here to change the type of indicators">
+        <img src="../res/view_bw.png" width="47" height="24" /></a>
+      </div>
+		  <div style="position: absolute; width: 143px; height: 23px; z-index: 2; left: 323px; top: 199px" id="TANK" class="style2">
+				TANK</div>
+			<div style="position: absolute; width: 119px; height: 54px; z-index: 2; left: 108px; top: 121px" id="solar_collector" class="style3">
+				Solar Collector</div>
+			<div style="position: absolute; width: 87px; height: 29px; z-index: 2; left: 500px; top: 267px" id="boiler" class="styleBoiler">
+				Boiler</div>
+			<div style="position: absolute; left: 162px; top: 459px; width: 64px; height: 19px; z-index: 2" id="PUMP" class="main_desc">
+				<strong>PUMP</strong></div>
+			<div style="position: absolute; width: 125px; height: 15px; z-index: 2; left: 407px; top: 500px" id="cold_water" class="style5">
+				cold water feed</div>
+			<div style="position: absolute; width: 116px; height: 1px; z-index: 2; left: 414px; top: 124px" id="to_taps" class="style5">
+				to taps
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 199px; top: 486px" id="applet1">
+				<a id="ch10"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 87px; top: 232px" id="applet2">
+				<a id="ch1"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 286px; top: 19px" id="applet3">
+				<a id="ch2"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 484px; top: 440px" id="applet4">
+				<a id="ch3"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 500px; top: 83px" id="applet5">
+				<a id="ch4"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 498px; top: 333px" id="applet6">
+				<a id="ch5"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 500px; top: 227px" id="applet7">
+				<a id="ch6"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 500px; top: 500px" id="applet8">
+				<a id="ch7"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 86px; top: 486px" id="applet9">
+				<a id="ch8"></a>
+			</div>
+			<div style="position: absolute; width: 107px; height: 80px; z-index: 3; left: 29px; top: 17px" id="applet10">
+				<a id="ch9"></a>
+			</div>
+			<div style="position: absolute; width: 80px; height: 66px; z-index: 1; left: 0px; top: 13px" id="background">
+				<img src="../res/solar_system.png" width="500" height="500" />
+			</div>
+		</div>
+		</td>
+	</tr>
+</table>
+
+</div>
+
+</body>
+
+<!-- #EndTemplate -->
+
+</html>

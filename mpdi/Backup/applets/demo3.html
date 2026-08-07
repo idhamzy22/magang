@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
+
+<!-- #BeginTemplate "en_tmpl.dwt" -->
+
+<head>
+<!-- #BeginEditable "DocTitle" -->
+<title>DEMO 3</title>
+<!-- #EndEditable -->
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../res/main.css" />
+<script type="text/javascript" src="../res/mc.js"></script>
+<script type="text/javascript" src="../res/main.js"></script>
+<script type="text/javascript">
+	document.title = 'Device';
+</script>
+<!-- #BeginEditable "Scripting" -->
+<script type="text/javascript">
+
+var host = 'localhost';
+var mbport = 502;
+var hport = 80;
+var archive_dir="http://"+host+":"+hport+"/channels/"
+
+var channel_list = new Array();
+
+channel_list[0] = 
+{ 
+	id : "ch1",
+	host: host, //address
+	port: mbport, //port 
+	channel: 548, // channelNumber 
+	name: "Temperature", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "007FFF", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: -20,	// rangeMin, 
+	max: 50, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 110,
+	height: 60
+};
+
+channel_list[1] = 
+{ 
+	id : "ch2",
+	host: host, //address
+	port: mbport, //port 
+	channel: 544, // channelNumber 
+	name: "Level", //channelName
+	unit: "%", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "BFE58C", //color, 
+	gauge_type: "needle", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 100, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 110,
+	height: 60
+};
+
+channel_list[2] = 
+{ 
+	id : "ch3",
+	host: host, //address
+	port: mbport, //port 
+	channel: 520, // channelNumber 
+	name: "Temperature", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "964B00", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 40, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 110,
+	height: 60
+};
+
+channel_list[3] = 
+{ 
+	id : "ch4",
+	host: host, //address
+	port: mbport, //port 
+	channel: 512, // channelNumber 
+	name: "Level", //channelName
+	unit: "%", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "FF7E00", //color, 
+	gauge_type: "needle", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 100, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 110,
+	height: 60
+};
+
+channel_list[4] = 
+{ 
+	id : "ch5",
+	host: host, //address
+	port: mbport, //port 
+	channel: 516, // channelNumber 
+	name: "Temperature", //channelName
+	unit: "°C", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "FDEE00", //color, 
+	gauge_type: "TEXT", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 30, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 110,
+	height: 60
+};
+
+channel_list[5] = 
+{ 
+	id : "ch6",
+	host: host, //address
+	port: mbport, //port 
+	channel: 540, // channelNumber 
+	name: "Level", //channelName
+	unit: "%", // channelUnit
+	channel_type: "logchan_float", //channelType 
+	color: "FF033E", //color, 
+	gauge_type: "needle", // gaugeType 
+	min: 0,	// rangeMin, 
+	max: 100, // rangeMax,
+	refresh_rate: 100, //refreshRate,
+	app_archive_host: archive_dir,
+	whidth: 110,
+	height: 60
+};
+
+</script>
+
+<style type="text/css">
+.main_desc {
+	text-align: center;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+div {
+	font-family: Arial, Helvetica, sans-serif;
+}
+.add_desc {
+	font-family: "Times New Roman", Times, serif;
+	font-style: italic;
+}
+.style1 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 26pt;
+	color: #FFFFFF;
+	background-color: #000000;
+}
+.collector {
+	text-align: center;
+	border: 0px none;
+	margin-top: 0px;
+	margin-left: 50px;
+}
+.ind_unit {
+	font-weight: bold;
+}
+.ind_desc {
+	font-size: xx-small;
+}
+.styleBoiler {
+  text-align: center;
+  font-weight: bold;
+  font-size: x-large;
+}
+.style4 {
+  text-align: left;
+}
+</style>
+
+<script type="text/javascript">
+	function PageLoaded()
+	{
+		make_channels(channel_list);
+	}
+</script>
+<!-- #EndEditable -->
+</head>
+
+<body onload="PageLoaded();">
+
+<div id="all_page">
+
+    
+    <div id="page_content">
+    <!-- #BeginEditable "Edycja" -->
+<p>
+<table style="width: 780px; cellspacing="0" cellpadding="0" align="center">
+	<tr class="main_desc">
+		<td class="style1" style="height: 8px; width: 794px;">Monitoring of tanks</td>
+	</tr>
+	<tr>
+		<td style="height: 525px; width: 750px;" valign="top" class="style4">
+		<div style="position: relative; z-index: 0; left: 32px; top: 0px;" id="bk_container" class="style4">
+			<div style="position: absolute; width: 110px; height: 60px; z-index: 3; left: 157px; top: 136px" id="applet1">
+				<a id="ch1"></a>
+			</div>
+			<div style="position: absolute; width: 110px; height: 60px; z-index: 3; left: 157px; top: 197px" id="applet2">
+				<a id="ch2"></a>
+			</div>
+			<div style="position: absolute; width: 110px; height: 60px; z-index: 3; left: 344px; top: 205px" id="applet3">
+				<a id="ch3"></a>
+			</div>
+			<div style="position: absolute; width: 110px; height: 60px; z-index: 3; left: 344px; top: 266px" id="applet4">
+				<a id="ch4"></a>
+			</div>
+			<div style="position: absolute; width: 110px; height: 60px; z-index: 3; left: 494px; top: 205px" id="applet5">
+				<a id="ch5"></a>
+			</div>
+			<div style="position: absolute; width: 110px; height: 60px; z-index: 3; left: 494px; top: 266px" id="applet6">
+				<a id="ch6"></a>
+			</div>
+			<div style="position: absolute; width: 80px; height: 66px; z-index: 1; left: -28px; top: 13px" id="background">
+				<img src="../res/tanks2.jpg"/>
+			</div>
+		</div>
+		</td>
+	</tr>
+</table>
+
+		<!-- #EndEditable -->
+    </div>
+    
+
+</div>
+
+</body>
+
+<!-- #EndTemplate -->
+
+</html>

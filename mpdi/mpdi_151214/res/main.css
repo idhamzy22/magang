@@ -1,0 +1,100 @@
+﻿/* układ arkusza CSS */
+
+html, body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #000D16;
+}
+img {
+    border: 0px;
+}
+
+#device_name {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  text-align: center;
+  color: #184469;
+  font-weight: bold;
+}
+
+#device_ip {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+#all_page {
+
+}
+
+#masthead {
+	position: relative;
+}
+
+#top_nav {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+.table_menu {
+    background-color: #184469;
+}
+
+ul#list_nav {
+    list-style: none;
+    margin: 0px;
+    padding: 0;
+    /*width: 980px;*/
+}
+ul#list_nav li {
+    display: inline;
+}
+ul#list_nav li a {
+    /*border: 1px solid #2290df;*/
+    border-right: 1px solid #FFFFFF;
+    text-decoration: none;
+    padding: 5px 0;
+    width: 100px;
+    background: #184469;
+    color: #FFFFFF;
+    float: left;
+    text-align: center;
+    /*border-left: 0px solid #fff;*/
+}
+ul#list_nav li a:hover {
+    background: #93b8d3;
+    color: #000;
+}
+
+#page_content {
+}
+
+#footer {
+    margin: 20px 0px 0px 0px;
+    overflow: hidden;
+    clear: both;
+    color: #FFFFFF;
+}
+
+/*--------  FOOTER  -------------*/
+#footer ul.primary {
+    margin: 3px 0;
+    overflow: hidden;
+    text-align: center;
+    background-color: #184469;
+    padding: 2px 0;
+}
+#footer ul li {
+  display:inline;
+	list-style-type:none;
+}
+#footer ul li a {
+  display:inline;
+	padding:10px 3px;
+	color:#FFFFFF;
+}

@@ -1,0 +1,57 @@
+/*
+** Stylesheet
+** MPDI
+*/
+
+html, body, h1 {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	padding: 20px 0;
+	font-size: 12px;
+}
+
+h1 {
+	font-size: 12px;
+	line-height: 20px;
+	color: #fff;
+	padding: 5px 0;
+}
+
+.out-frame {
+	border: 5px solid #3b4dd0;
+	background: #3b4dd0;
+	box-shadow: 0 0 10px #ccc;
+	-moz-box-shadow: 0 0 10px #ccc;
+	-webkit-box-shadow: 0 0 10px #ccc;
+	-o-box-shadow: 0 0 10px #ccc;
+}
+
+.box-round {
+	border-radius: 3px;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	-o-border-radius: 3px;
+}
+
+.main-frame {
+	background: #fff;
+	margin: 0px;
+}
+
+.sidemenu {
+	min-height: 600px;
+	height: 600px;
+	background: #eeeeee;
+	border-right: 1px solid #ccc;
+}
+
+.sidemenu .main-menu {
+	margin: 5px;
+}
+
+.sidemenu .main-menu .btn {
+	text-align: left;
+	padding-left: 15px;

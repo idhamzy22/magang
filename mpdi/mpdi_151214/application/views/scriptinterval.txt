@@ -1,0 +1,4 @@
+
+			<script type="text/javascript">
+				setInterval(function() {$('.applet<?php echo $n; ?>').load('<?php echo base_url('apps/data_channel/'); ?>', {host: '<?php echo $d->layout_channel_host; ?>', id: '<?php echo $d->channel_index; ?>'})}, 4000);
+			</script>

@@ -1,0 +1,1 @@
+D:\xampp\php\php-win.exe D:\xampp\htdocs\mpdi\index.php apps email_send

@@ -1,0 +1,270 @@
+/*
+** CSS LAYOUT
+** v.1.0
+*/
+
+html, body {
+	margin: 0;
+	padding: 0;
+}
+
+/* Layout */
+
+.outer-container {
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+}
+
+.header {
+	height: 35px;
+	left: 0;
+	right: 0;
+}
+
+.header-wrapper {
+	height: 35px;
+	color: #fff;
+	background: #606c88; /* Old browsers */
+	/* IE9 SVG, needs conditional override of 'filter' to 'none' */
+	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzYwNmM4OCIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzZjRjNmIiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+	background: -moz-linear-gradient(top,  #606c88 0%, #3f4c6b 100%); /* FF3.6+ */
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#606c88), color-stop(100%,#3f4c6b)); /* Chrome,Safari4+ */
+	background: -webkit-linear-gradient(top,  #606c88 0%,#3f4c6b 100%); /* Chrome10+,Safari5.1+ */
+	background: -o-linear-gradient(top,  #606c88 0%,#3f4c6b 100%); /* Opera 11.10+ */
+	background: -ms-linear-gradient(top,  #606c88 0%,#3f4c6b 100%); /* IE10+ */
+	background: linear-gradient(to bottom,  #606c88 0%,#3f4c6b 100%); /* W3C */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#606c88', endColorstr='#3f4c6b',GradientType=0 ); /* IE6-8 */
+
+}
+
+.subheader-wrapper {
+	height: 25px;
+	border-top: 1px solid #fff;
+	border-bottom: 1px solid #aaa;
+	background: #f5f5f5; /* Old browsers */
+	/* IE9 SVG, needs conditional override of 'filter' to 'none' */
+	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y1ZjVmNSIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlNWU1ZTUiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+	background: -moz-linear-gradient(top,  #f5f5f5 0%, #e5e5e5 100%); /* FF3.6+ */
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f5f5f5), color-stop(100%,#e5e5e5)); /* Chrome,Safari4+ */
+	background: -webkit-linear-gradient(top,  #f5f5f5 0%,#e5e5e5 100%); /* Chrome10+,Safari5.1+ */
+	background: -o-linear-gradient(top,  #f5f5f5 0%,#e5e5e5 100%); /* Opera 11.10+ */
+	background: -ms-linear-gradient(top,  #f5f5f5 0%,#e5e5e5 100%); /* IE10+ */
+	background: linear-gradient(to bottom,  #f5f5f5 0%,#e5e5e5 100%); /* W3C */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f5f5f5', endColorstr='#e5e5e5',GradientType=0 ); /* IE6-8 */
+}
+
+.main-container {
+	top: 35px;
+	bottom: 0;
+	background: #fff;
+}
+
+.sidebar {
+	background: #eaedef;
+	border-right: 1px solid #aaa;
+	top: 0;
+	bottom: 0;
+	width: 219px;
+}
+
+.sub-sidebar-top {
+	top: 0;
+	right: 0;
+	bottom: 0px;
+	left: 0;	
+	overflow: hidden;
+}
+
+.sidebar .accordion-group {
+	border: 0;
+	margin: 0;
+}
+
+.sidebar .in.collapse {
+	border-bottom: 1px solid #ccc;
+}
+
+.sidebar .accordion-heading {
+	background: #e1e6e8;
+	color: #555e64;
+	border: 0;
+	border-top: 1px solid #f7f7f7;
+	border-bottom: 1px solid #ccc;
+}
+
+.sidebar .accordion-heading a {
+	text-decoration: none;
+	color: #200dd4;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.sidebar .accordion-heading:hover a {
+	text-decoration: none;
+}
+
+.sidebar .nav {
+	
+}
+
+.sidebar .nav li{
+	
+}
+
+.sidebar .nav li a{
+	color: #333;
+	font-size: 12px;
+}
+
+.sidebar .nav li.active a{
+	color: #fff;
+}
+
+.sub-sidebar-bottom {
+	right: 0;
+	bottom: 0;	
+	left: 0;
+	height: 150px;
+	border-top: 1px solid #ccc;
+}
+
+.splitter {
+	top: 0;
+	bottom: 0;
+	left: 220px;
+	width: 7px;
+	z-index: 10;
+}
+
+.splitter:hover,
+.splitter.mousedown,
+.splitter.draggable {
+	cursor: col-resize;
+	background: #ccc;
+	border-right: 1px solid #aaa;
+}
+
+.main-wrapper {
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 220px;
+	overflow: hidden;
+}
+
+.content-toolbar {
+	height: 30px;
+	padding: 0 10px;
+	font-size: 12px;
+	background: #eee;
+	border-top: 1px solid #fff;
+	border-bottom: 1px solid #aaa;
+}
+
+.content-subtoolbar {
+	height: 30px;
+	padding: 0 10px;
+	font-size: 12px;
+	background: #eee;
+	border-top: 1px solid #fff;
+	border-bottom: 1px solid #aaa;
+}
+
+.toolbar {
+	padding: 3px 0;
+}
+
+.toolbar form {
+	margin: 0;
+	padding: 0;
+}
+
+.toolbar label {
+	float: left;
+	padding: 0 3px;
+	font-size: 11px;
+}
+
+.toolbar .input {
+	padding: 0;
+	margin: 0 2px;
+	width: 100px;
+	float: left;
+}
+
+.toolbar .btn {
+	margin-right: 5px;
+}
+
+.table-list-wrapper .table {
+	border-bottom: 1px solid #ccc;
+}
+
+.table-list-wrapper .table tr th{
+	padding: 2px 8px;
+	font-size: 12px;
+	border-left: 1px solid #ccc;
+	background: #ffffff; /* Old browsers */
+	/* IE9 SVG, needs conditional override of 'filter' to 'none' */
+	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI2YxZjFmMSIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjUxJSIgc3RvcC1jb2xvcj0iI2UxZTFlMSIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmNmY2ZjYiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+	background: -moz-linear-gradient(top,  #ffffff 0%, #f1f1f1 50%, #e1e1e1 51%, #f6f6f6 100%); /* FF3.6+ */
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(50%,#f1f1f1), color-stop(51%,#e1e1e1), color-stop(100%,#f6f6f6)); /* Chrome,Safari4+ */
+	background: -webkit-linear-gradient(top,  #ffffff 0%,#f1f1f1 50%,#e1e1e1 51%,#f6f6f6 100%); /* Chrome10+,Safari5.1+ */
+	background: -o-linear-gradient(top,  #ffffff 0%,#f1f1f1 50%,#e1e1e1 51%,#f6f6f6 100%); /* Opera 11.10+ */
+	background: -ms-linear-gradient(top,  #ffffff 0%,#f1f1f1 50%,#e1e1e1 51%,#f6f6f6 100%); /* IE10+ */
+	background: linear-gradient(to bottom,  #ffffff 0%,#f1f1f1 50%,#e1e1e1 51%,#f6f6f6 100%); /* W3C */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#f6f6f6',GradientType=0 ); /* IE6-8 */
+}
+
+.table-list-wrapper .table tr th:first-child {
+	border-left: 0;
+}
+
+.table-list-wrapper .table tr td{
+	padding: 2px 8px;
+	font-size: 12px;
+}
+
+.tablemaster {
+	position: absolute;
+	left: 0;
+	top: 59px;
+	right: 0;
+	bottom: 0;	
+}
+
+.tablesubmaster {
+	position: absolute;
+	left: 0;
+	top: 92px;
+	right: 0;
+	bottom: 0;	
+}
+
+/* Table Splitter */
+
+
+/* Global */
+
+.relative {
+	position: relative;
+}
+
+.absolute {
+	position: absolute;
+}
+
+.fixed {
+	position: fixed;
+}
+
+.full-width {
+	width: 100%;
+}
+
+.full-height {
+	height: 100%;
+}
+
